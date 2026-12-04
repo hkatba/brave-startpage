@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "Hey, Henil. Ready to dive in?",
+  "version": "1.0",
+  "description": "Opens the tilde-enhanced start page in every new tab.",
+  "chrome_url_overrides": { "newtab": "index.html" },
+  "host_permissions": ["https://search.brave.com/*"]
+}

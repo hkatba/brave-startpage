@@ -1,3 +1,7 @@
+// Brave puts the cursor in the address bar on new tabs; reopening under a non-new-tab URL gives the page focus.
+if (location.protocol === 'chrome-extension:' && !location.search) location.replace('index.html?focus');
+else if (location.search === '?focus') history.replaceState(null, '', 'index.html');
+
 // Get invertedColors preference from cookies
 CONFIG.invertedColors = localStorage.getItem('invertColorCookie') ?
   JSON.parse(localStorage.getItem('invertColorCookie')) :
@@ -20,7 +24,7 @@ const influencers = CONFIG.influencers.map(influencerConfig => {
   return new {
     Default: DefaultInfluencer,
     Commands: CommandsInfluencer,
-    DuckDuckGo: DuckDuckGoInfluencer,
+    Brave: BraveInfluencer,
     History: HistoryInfluencer,
   } [influencerConfig.name]({
     defaultSuggestions: CONFIG.defaultSuggestions,

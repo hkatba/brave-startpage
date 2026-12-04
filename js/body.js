@@ -10,13 +10,6 @@ const $ = {
     isDown: e => ['c-n', 'down', 'tab'].includes($.key(e)),
     isRemove: e => ['backspace', 'delete'].includes($.key(e)),
     isUp: e => ['c-p', 'up', 's-tab'].includes($.key(e)),
-  
-    jsonp: url => {
-      let script = document.createElement('script');
-      script.src = url;
-      $.el('head').appendChild(script);
-    },
-  
     key: e => {
       const ctrl = e.ctrlKey;
       const shift = e.shiftKey;

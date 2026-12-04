@@ -85,30 +85,19 @@ class CommandsInfluencer extends Influencer {
   }
 }
 
-class DuckDuckGoInfluencer extends Influencer {
-  constructor({ queryParser }) {
-    super(...arguments);
-  }
-
+class BraveInfluencer extends Influencer {
   getSuggestions(rawQuery) {
     const { query } = this._parseQuery(rawQuery);
     if (!query) return Promise.resolve([]);
 
-    return new Promise(resolve => {
-      const endpoint = 'https://duckduckgo.com/ac/';
-      const callback = 'autocompleteCallback';
-
-      window[callback] = res => {
-        const suggestions = res
-          .map(i => i.phrase)
-          .filter(s => !$.ieq(s, query))
-          .slice(0, this._limit);
-
-        resolve(this._addSearchPrefix(suggestions, rawQuery));
-      };
-
-      $.jsonp(`${endpoint}?callback=${callback}&q=${query}`);
-    });
+    // shortcut: works only inside the extension (host_permissions in manifest.json); opened as a plain file, Brave's CORS blocks it and no web suggestions show.
+    return fetch(`https://search.brave.com/api/suggest?q=${encodeURIComponent(query)}`)
+      .then(r => r.json())
+      .then(([, phrases]) => this._addSearchPrefix(
+        phrases.filter(s => !$.ieq(s, query)).slice(0, this._limit),
+        rawQuery
+      ))
+      .catch(() => []);
   }
 }
 

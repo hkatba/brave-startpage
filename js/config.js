@@ -7,10 +7,10 @@ const CONFIG = {
    * Update line 11 and 13 if you prefer using Google.
    */
   commands: [{
-      name: 'Duckduckgo',
+      name: 'Brave Search',
       key: '*',
-      url: 'https://duckduckgo.com',
-      search: '/?q={}'
+      url: 'https://search.brave.com',
+      search: '/search?q={}'
     },
     {
       category: 'General',
@@ -225,7 +225,7 @@ const CONFIG = {
    *
    * - "Commands" suggestions come from CONFIG.commands
    * - "Default" suggestions come from CONFIG.defaultSuggestions
-   * - "DuckDuckGo" suggestions come from the duck duck go search api
+   * - "Brave" suggestions come from the Brave Search api
    * - "History" suggestions come from your previously entered queries
    */
   influencers: [{
@@ -241,7 +241,7 @@ const CONFIG = {
       limit: 1
     },
     {
-      name: 'DuckDuckGo',
+      name: 'Brave',
       limit: 4
     },
   ],
