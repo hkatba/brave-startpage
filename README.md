@@ -5,7 +5,8 @@
 
 # Tilde Enhanced
 
-Based on [Cade Scroggins](https://github.com/cadejscroggins)'s [Tilde](https://github.com/cadejscroggins/tilde).
+Based on [Ozencb](https://github.com/Ozencb)'s [tilde-enhanced](https://github.com/Ozencb/tilde-enhanced), which is based on [Cade Scroggins](https://github.com/cadejscroggins)'s [Tilde](https://github.com/cadejscroggins/tilde).
+This version also runs as a Brave extension that replaces the new tab page, and searches with Brave Search.
 
 ## Screenshots 
 
@@ -29,14 +30,14 @@ Tilde's index file.
 To go to a site, enter the first letter of the site then hit enter.
 To view the available sites, press `?` or click on the clock.
 If your input doesn't match any of the commands,
-a generic DuckDuckGo search will be triggered. For example:
+it is searched on Brave Search. For example:
 
 - Entering `r` would redirect you to [www.reddit.com](https://www.reddit.com).
 - Entering `t` would redirect you to [twitch.tv](https://www.twitch.tv).
-- Entering `cats` would search [Cats](https://duckduckgo.com/?q=cats).
+- Entering `cats` would search [Cats](https://search.brave.com/search?q=cats).
 
-Note that by default, queries are searched on DuckDuckGo but this can be
-configured easily by updating two lines on. Check [Configuration](#configuration) for details.
+To use a different search engine, change the `url` and `search` of the command
+with the `*` key in [config.js](js/config.js).
 
 You might have to allow pop-ups for your homepage to use quick launch feature.
 
@@ -81,13 +82,38 @@ You can also use `Ctrl + Enter` key combination to launch the query with a `.com
 Additionally, you can pass any query via the `q` query param. For example:
 
 - Going to `file:///path/to/tilde/index.html?q=cats` would search
-  [Cats](https://duckduckgo.com/?q=cats).
+  [Cats](https://search.brave.com/search?q=cats).
 
 This allows you to invoke Tilde with your native browser search bar.
 
 ## Configuration
 
 Open up the [config.js](js/config.js) file and read through the `CONFIG`!
+
+## Setting it up for new tabs on Brave
+
+This folder is also a Brave extension that replaces the new tab page.
+
+1. Clone this repository somewhere permanent. Brave loads the extension from
+   this folder, so don't move or delete it afterwards.
+2. Open `brave://extensions` and turn on **Developer mode** in the top right.
+3. Click **Load unpacked** and select the cloned folder, the one that contains
+   `manifest.json`.
+4. Open a new tab. If Brave asks whether to keep the change made by the
+   extension, choose **Keep it**.
+
+After editing [config.js](js/config.js), open a new tab to see your changes.
+After a change to `manifest.json`, click the reload arrow on the extension in
+`brave://extensions`.
+
+Good to know:
+
+- New tabs open with the cursor on the page, so you can type a shortcut straight
+  away. To do this the page reloads itself once, so the address bar shows the
+  extension's address (`chrome-extension://…/index.html`) instead of staying blank.
+- Search suggestions come from Brave Search and only work inside the extension.
+  Opening `index.html` directly as a file still works, but without Brave
+  suggestions.
 
 ## Setting it up for new tabs on Firefox
 
